@@ -600,7 +600,7 @@ PsGetVersion(OUT PULONG MajorVersion OPTIONAL,
     }
 
     /* Return TRUE if this is a Checked Build */
-    return (NtBuildNumber >> 28) == 0xC;
+    return TRUE;//(NtBuildNumber >> 28) == 0xC;
 }
 
 /* EOF */

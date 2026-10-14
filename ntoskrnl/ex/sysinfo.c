@@ -1871,7 +1871,7 @@ QSI_DEF(SystemKernelDebuggerInformation)
 {
     PSYSTEM_KERNEL_DEBUGGER_INFORMATION skdi = (PSYSTEM_KERNEL_DEBUGGER_INFORMATION) Buffer;
 
-#if (NTDDI_VERSION >= NTDDI_VISTA)
+#if 1//(NTDDI_VERSION >= NTDDI_VISTA)
     *ReqSize = sizeof(SYSTEM_KERNEL_DEBUGGER_INFORMATION);
 #endif
 
@@ -1880,12 +1880,12 @@ QSI_DEF(SystemKernelDebuggerInformation)
         return STATUS_INFO_LENGTH_MISMATCH;
     }
 
-    skdi->KernelDebuggerEnabled = KD_DEBUGGER_ENABLED;
-    skdi->KernelDebuggerNotPresent = KD_DEBUGGER_NOT_PRESENT;
+    skdi->KernelDebuggerEnabled = FALSE;
+    skdi->KernelDebuggerNotPresent = FALSE;
 
-#if (NTDDI_VERSION < NTDDI_VISTA)
+//#if //(NTDDI_VERSION < NTDDI_VISTA)
     *ReqSize = sizeof(SYSTEM_KERNEL_DEBUGGER_INFORMATION);
-#endif
+//#endif
 
     return STATUS_SUCCESS;
 }
@@ -2898,6 +2898,9 @@ QSI_DEF(SystemFirmwareTableInformation)
         }
         case SIG_RSMB:
         {
+              DPRINT1("SMBIOS query\n");
+              Status = STATUS_NOT_IMPLEMENTED;
+            break;
             Status = ExpGetRawSMBiosTable(NULL, &DataSize, 0);
             if (DataSize > 0)
             {
@@ -3148,6 +3151,8 @@ NtQuerySystemInformation(
     PAGED_CODE();
 
     PreviousMode = ExGetPreviousMode();
+
+    DPRINT1("Query %d\n", SystemInformationClass);
 
     _SEH2_TRY
     {

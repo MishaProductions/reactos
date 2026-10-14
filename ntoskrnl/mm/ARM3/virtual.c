@@ -5723,3 +5723,10 @@ MmGetPhysicalAddress(PVOID Address)
 
 
 /* EOF */
+
+
+
+int NTAPI vsprintf_s( char *str, size_t num, const char *format, va_list valist)
+{
+    return vsnprintf(str, num, format, valist);
+}

@@ -222,7 +222,8 @@ NtQueryInformationProcess(
     ULONG Length = 0;
 
     PAGED_CODE();
-
+        DPRINT1("NtQueryInformationProcess(ProcessInformationClass: %s)\n",
+                PspDumpProcessInfoClassName(ProcessInformationClass));
     /* Validate the information class */
     Status = DefaultQueryInfoBufferCheck(ProcessInformationClass,
                                          PsProcessInfoClass,
@@ -2341,7 +2342,8 @@ NtSetInformationThread(
     PTEB Teb;
 
     PAGED_CODE();
-
+        DPRINT1("NtSetInformationThread(ThreadInformationClass: %s)\n",
+                PspDumpThreadInfoClassName(ThreadInformationClass));
     /* Validate the information class */
     Status = DefaultSetInfoBufferCheck(ThreadInformationClass,
                                        PsThreadInfoClass,
@@ -3058,7 +3060,8 @@ NtQueryInformationThread(
     ULONG Length = 0;
 
     PAGED_CODE();
-
+        DPRINT1("NtQueryInformationThread(ThreadInformationClass: %s)\n",
+                PspDumpThreadInfoClassName(ThreadInformationClass));
     /* Validate the information class */
     Status = DefaultQueryInfoBufferCheck(ThreadInformationClass,
                                          PsThreadInfoClass,
@@ -3075,7 +3078,7 @@ NtQueryInformationThread(
         DPRINT1("NtQueryInformationThread(ThreadInformationClass: %s): Class validation failed! (Status: 0x%lx)\n",
                 PspDumpThreadInfoClassName(ThreadInformationClass), Status);
 #endif
-        return Status;
+        //return Status;
     }
 
     /* Check what kind of information class this is */
